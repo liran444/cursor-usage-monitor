@@ -39,18 +39,18 @@ class UsageSummaryClient:
         Raises UsageSummaryHttpError for auth, network, WAF, and parse failures.
         """
         headers = _browser_headers()
-        cookies = {SESSION_COOKIE_NAME: session_token}
 
         client_kwargs: dict[str, Any] = {
             "timeout": self._timeout,
             "follow_redirects": True,
+            "cookies": {SESSION_COOKIE_NAME: session_token},
         }
         if self._transport is not None:
             client_kwargs["transport"] = self._transport
 
         try:
             with httpx.Client(**client_kwargs) as client:
-                response = client.get(USAGE_SUMMARY_URL, headers=headers, cookies=cookies)
+                response = client.get(USAGE_SUMMARY_URL, headers=headers)
         except httpx.TimeoutException:
             raise UsageSummaryHttpError(
                 code="network",

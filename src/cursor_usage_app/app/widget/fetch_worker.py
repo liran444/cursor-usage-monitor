@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import threading
+import weakref
 from collections.abc import Callable
 from pathlib import Path
 
@@ -29,9 +30,18 @@ class _FetchRunner(QObject):
         self._store = store
 
     def start(self) -> None:
+        runner_ref = weakref.ref(self)
+
         def task() -> None:
             code = run_fetch(cache_path=self._cache_path, store=self._store)
-            self.finished.emit(code)
+            runner = runner_ref()
+            if runner is None:
+                return
+            try:
+                runner.finished.emit(code)
+            except RuntimeError:
+                # Runner QObject was destroyed before the worker finished (e.g. test teardown).
+                return
 
         threading.Thread(
             target=task,
