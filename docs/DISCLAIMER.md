@@ -1,7 +1,16 @@
 # Disclaimer
 
 **Unofficial tool.** Cursor Usage Monitor is an independent open-source project. It
-is **not** affiliated with, endorsed by, or supported by **Cursor** or **Anysphere**.
+is **not** affiliated with, endorsed by, or supported by **Grok Build**, **Cursor**,
+or **Anysphere**.
+
+## Documentation vs product
+
+The AI editor is now marketed as **Grok Build** (it was **Cursor**). This project
+keeps its original name and identifiers (`cursor-usage`, `cursor.com` hosts, WorkOS
+session cookie names, installer titles) because that is what the shipped API and
+sessions still use. Documentation refers to **Grok Build** when describing the
+product you use, and to **cursor.com** when describing endpoints and cookies.
 
 ## No warranty
 
@@ -11,10 +20,10 @@ risk, without warranty of any kind. The same “as is” limitation applies to
 
 ## Service and API
 
-- The app calls Cursor’s **`usage-summary`** HTTP API using **your** session. That
-  API is not documented here as a stable public contract; it may change, rate-limit,
-  or block clients at any time.
-- Your use of Cursor’s website and services remains subject to **Cursor’s terms**,
+- The app calls Grok Build’s **`usage-summary`** HTTP API at **`cursor.com`** using
+  **your** session. That API is not documented here as a stable public contract; it
+  may change, rate-limit, or block clients at any time.
+- Your use of Grok Build’s website and services remains subject to **their terms**,
   not this repository.
 - The maintainer is not responsible for account lockouts, billing surprises, API
   outages, or changes that break this app.

@@ -1,7 +1,8 @@
-Cursor Usage Monitor (unofficial — not affiliated with Cursor or Anysphere)
-============================================================================
+Cursor Usage Monitor (unofficial — not affiliated with Grok Build, Cursor, or Anysphere)
+==========================================================================================
 
-This app shows your Cursor usage in the system tray and a small desktop widget.
+This app shows your Grok Build usage (the editor formerly called Cursor) in the
+system tray and a small desktop widget. It still signs in via cursor.com.
 It is free software; the maintainer does not collect your data.
 
 INSTALL (quick)

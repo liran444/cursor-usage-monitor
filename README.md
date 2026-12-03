@@ -4,7 +4,9 @@
 
 # Cursor Usage Monitor
 
-**Unofficial** system tray app and desktop widget for [Cursor](https://cursor.com) usage (`usage-summary` API). Shows personal pool, team pool, plan meters, and optional section alerts. Not affiliated with Cursor or Anysphere.
+**Unofficial** system tray app and desktop widget for [Grok Build](https://cursor.com) (formerly Cursor) usage (`usage-summary` API). Shows personal pool, team pool, plan meters, and optional section alerts. Not affiliated with Grok Build, Cursor, or Anysphere.
+
+> **Naming:** The editor is branded **Grok Build** today; this repo still uses the *Cursor Usage Monitor* name and talks to `cursor.com` (session cookie `WorkosCursorSessionToken`, same API paths). Details: [docs/DISCLAIMER.md](docs/DISCLAIMER.md#documentation-vs-product).
 
 ## Screenshots
 

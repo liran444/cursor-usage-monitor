@@ -1,6 +1,9 @@
 # Authentication
 
-Cursor Usage Monitor calls `GET https://cursor.com/api/usage-summary` using the browser session cookie **`WorkosCursorSessionToken`**. The app stores this value locally so it can refresh usage in the background.
+Cursor Usage Monitor (for **[Grok Build](https://cursor.com)**, formerly Cursor) calls
+`GET https://cursor.com/api/usage-summary` using the browser session cookie
+**`WorkosCursorSessionToken`**. The app stores this value locally so it can refresh usage
+in the background.
 
 For privacy (what is stored, browser cookie import, polling) and disclaimers, see
 [PRIVACY.md](PRIVACY.md) and [DISCLAIMER.md](DISCLAIMER.md).

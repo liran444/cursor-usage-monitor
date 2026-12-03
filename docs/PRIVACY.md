@@ -1,8 +1,9 @@
 # Privacy
 
-Cursor Usage Monitor is **local-first**. The application runs on your computer. The
-project maintainer does **not** operate a backend that receives your data, and the
-app includes **no analytics or telemetry**.
+Cursor Usage Monitor is **local-first** usage tooling for **Grok Build** (formerly
+Cursor). Hosts and cookie names remain on **cursor.com**. The app runs on your
+computer; the project maintainer does **not** operate a backend that receives your
+data, and the app includes **no analytics or telemetry**.
 
 This document describes what the app accesses and stores on your device. It is not
 legal advice.
@@ -17,7 +18,7 @@ The app does **not** contact the maintainer’s servers, ad networks, or other t
 parties for usage display.
 
 Opening **Dashboard** or **Sign in** in the UI uses your system browser to
-`cursor.com` URLs; that traffic is between you and Cursor, not the app author.
+`cursor.com` URLs; that traffic is between you and Grok Build, not the app author.
 
 ## What stays on your computer
 
