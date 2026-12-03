@@ -18,11 +18,11 @@ compatible build. Bundled Qt binaries live under the install directory (for exam
 - **License:** MIT  
 - **Link:** https://pypi.org/project/qt-material-icons/
 
-## browser-cookie3
+## browser-cookie3 / rookiepy
 
-- **Use:** optional local browser cookie import  
-- **License:** LGPL  
-- **Link:** https://pypi.org/project/browser-cookie3/
+- **Use:** local browser cookie import (session token)  
+- **Licenses:** browser-cookie3 (LGPL); rookiepy (MIT)  
+- **Links:** https://pypi.org/project/browser-cookie3/ · https://pypi.org/project/rookiepy/
 
 ## Other bundled Python dependencies (representative)
 
@@ -30,7 +30,6 @@ compatible build. Bundled Qt binaries live under the install directory (for exam
 | --- | --- |
 | httpx, httpcore, h11, anyio, sniffio, idna | BSD-3-Clause |
 | keyring | MIT |
-| rookiepy | MIT |
 | pyperclip | BSD |
 | platformdirs | MIT |
 | certifi | MPL-2.0 |

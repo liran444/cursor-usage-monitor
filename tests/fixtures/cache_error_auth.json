@@ -1,8 +1,0 @@
-{
-  "ok": false,
-  "error": {
-    "code": "not_authenticated",
-    "message": "Session token rejected"
-  },
-  "fetchedAt": "2026-10-08T09:52:28+00:00"
-}

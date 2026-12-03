@@ -78,6 +78,16 @@ On **tag push** (`v*`):
 
 Manual **workflow_dispatch** still builds artifacts but does **not** create a GitHub Release (no tag ref).
 
+## README screenshots
+
+Regenerate committed images under `docs/images/` from fixtures:
+
+```bash
+python scripts/capture_readme_screenshots.py
+```
+
+The script writes a dev-only `build/capture_settings.json` (gitignored) so shots ignore your local tray settings.
+
 ## Qt and binary distribution
 
 This app uses PySide6 (Qt) under LGPL. Installers bundle Qt and other libraries — see [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) and [Qt licensing](https://www.qt.io/licensing/).

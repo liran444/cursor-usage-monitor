@@ -49,8 +49,6 @@ def test_auth_error_inline_message() -> None:
 
 
 def test_invalid_token_offers_browser_login() -> None:
-    from cursor_usage_app.app.widget.view_model import shows_browser_login
-
     vm = view_model_from_envelope(
         CacheEnvelopeError(
             ok=False,
@@ -62,8 +60,6 @@ def test_invalid_token_offers_browser_login() -> None:
 
 
 def test_ok_snapshot_does_not_offer_browser_login() -> None:
-    from cursor_usage_app.app.widget.view_model import shows_browser_login
-
     snapshot = UsageSummaryMapper.from_api_payload(load_fixture("usage_summary_personal_only.json"))
     vm = view_model_from_envelope(
         CacheEnvelopeOk(ok=True, data=snapshot, fetched_at=utc_now_iso()),

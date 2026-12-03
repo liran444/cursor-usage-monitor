@@ -1,8 +1,7 @@
 """Widget palettes.
 
-The module-level QColor constants are the dark design-preview colors. The tray
-icon keeps using them so it stays readable on a dark taskbar. The floating
-window reads ``active_palette()`` and can switch to ``LIGHT``.
+Module-level QColor constants are for the tray ring only (dark taskbar). The
+floating window reads ``active_palette()`` and can switch to ``LIGHT``.
 """
 
 from __future__ import annotations
@@ -192,28 +191,12 @@ LIGHT = Palette(
     bonus_chip_text="#5c616b",
 )
 
-# Screenshot surround. Not part of either theme's painted card.
-BG_OUTER = QColor("#1a1c1e")
-BG_WINDOW = QColor(DARK.bg_window)
-BORDER_WINDOW = QColor(DARK.border_window)
-BG_CARD = QColor(DARK.bg_card)
-BORDER_CARD = QColor(DARK.border_card)
+# Tray ring (dark palette; not tied to widget light/dark theme).
 TEXT_PRIMARY = QColor(DARK.text_primary)
-TEXT_MUTED = QColor("#b7b7b7")
-TEXT_DIM = QColor("#8e8e90")
 CYAN = QColor(DARK.cyan)
-VIOLET = QColor(DARK.violet)
-GREEN = QColor(DARK.green)
 CORAL = QColor(DARK.coral)
 AMBER = QColor(DARK.toggle_text)
 TRACK = QColor(DARK.track)
-BAR_TRACK = QColor(DARK.bar_track)
-BUTTON_BG = QColor(DARK.button_bg)
-BUTTON_BORDER = QColor(DARK.button_border)
-BUTTON_HOVER = QColor(DARK.button_hover)
-BUTTON_GOLD_BG = QColor(DARK.toggle_bg)
-BUTTON_GOLD_BORDER = QColor(DARK.toggle_border)
-ERROR_TEXT = QColor(DARK.error)
 
 _ACTIVE: ThemeName = "dark"
 
