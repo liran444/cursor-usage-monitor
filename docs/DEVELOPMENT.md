@@ -23,7 +23,18 @@ Tray smoke (quit after 2s):
 ```bash
 # Windows PowerShell
 $env:CURSOR_USAGE_TRAY_SMOKE_MS=2000; cursor-usage tray
+
+# Linux/macOS (offscreen for headless)
+QT_QPA_PLATFORM=offscreen CURSOR_USAGE_TRAY_SMOKE_MS=2000 cursor-usage tray
 ```
+
+Frozen one-folder binary (PyInstaller entry, no `tray` subcommand):
+
+```bash
+QT_QPA_PLATFORM=offscreen CURSOR_USAGE_TRAY_SMOKE_MS=2000 ./dist/cursor-usage/cursor-usage
+```
+
+Or use `scripts/install/linux/glibc_compat.sh --smoke ./dist/cursor-usage/cursor-usage`.
 
 ## Release build pipeline
 
@@ -34,6 +45,12 @@ $env:CURSOR_USAGE_TRAY_SMOKE_MS=2000; cursor-usage tray
    - macOS: `scripts/install/macos/build-installer.sh`.
 
 **Version:** bump only `project.version` in `pyproject.toml`. Runtime (`__version__`), PyInstaller, and Windows/macOS/Linux release installers all resolve it via `cursor_usage_app._version` and `scripts/build/read_version.py`.
+
+## Linux glibc policy (release builds)
+
+- **CI runner:** `build-linux` uses **`ubuntu-22.04`** (glibc 2.35 baseline). Do not build Linux release artifacts on `ubuntu-latest` unless you intentionally raise the minimum host glibc and update docs.
+- **Verification:** `verify-linux-compat` smoke-tests the `linux-dist` artifact on **ubuntu-22.04** and **ubuntu-24.04**. Both the build and verify jobs install `scripts/install/linux/packages/apt.txt` first, so the launch check has the same system libraries the installer offers.
+- **Install scripts:** `scripts/install/linux/glibc_compat.sh` — host vs bundled `GLIBC_*` scan and frozen smoke helper (`CURSOR_USAGE_MIN_HOST_GLIBC=2.35`). The graphical installer runs that launch check on the payload **before** copying files.
 
 ## Frozen smoke checklist
 
@@ -56,7 +73,8 @@ On **tag push** (`v*`):
 
 1. Bump `project.version` in `pyproject.toml`.
 2. Commit, tag `v{version}` (e.g. `vX.X.X`), push the tag.
-3. Wait for the workflow; installers appear under **Releases** on GitHub.
+3. Wait for the workflow; confirm **verify-linux-compat** passed for 22.04 and 24.04.
+4. Installers appear under **Releases** on GitHub.
 
 Manual **workflow_dispatch** still builds artifacts but does **not** create a GitHub Release (no tag ref).
 

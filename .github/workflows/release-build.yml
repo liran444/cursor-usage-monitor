@@ -46,18 +46,29 @@ jobs:
           path: release/CursorUsage-*-macos-*.pkg
 
   build-linux:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install makeself
-        run: sudo apt-get update && sudo apt-get install -y makeself
+      - name: Install build and runtime packages
+        run: |
+          sudo apt-get update
+          mapfile -t pkgs < <(grep -vE '^[[:space:]]*(#|$)' scripts/install/linux/packages/apt.txt)
+          sudo apt-get install -y makeself binutils "${pkgs[@]}"
       - name: Build PyInstaller dist
         run: |
           chmod +x scripts/build/build.sh scripts/install/linux/*.sh
           ./scripts/build/build.sh
+      - name: Verify bundled glibc vs host
+        run: |
+          source scripts/install/linux/glibc_compat.sh
+          cursor_usage_assert_glibc_compat "$PWD/dist/cursor-usage"
+      - name: Frozen tray smoke
+        run: |
+          source scripts/install/linux/glibc_compat.sh
+          cursor_usage_smoke_frozen_binary "$PWD/dist/cursor-usage/cursor-usage"
       - name: Dry-run install core
         run: |
           export CURSOR_USAGE_INSTALL_DRY_RUN=1
@@ -68,12 +79,44 @@ jobs:
         run: ./scripts/install/linux/make-installer.sh
       - uses: actions/upload-artifact@v4
         with:
+          name: linux-dist
+          path: dist/cursor-usage
+      - uses: actions/upload-artifact@v4
+        with:
           name: linux-installer
           path: release/CursorUsageSetup-*-linux-x86_64.run
 
+  verify-linux-compat:
+    name: Verify Linux compat (${{ matrix.os }})
+    needs: build-linux
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-dist
+          path: dist/cursor-usage
+      - name: Install runtime libraries
+        run: |
+          sudo apt-get update
+          mapfile -t pkgs < <(grep -vE '^[[:space:]]*(#|$)' scripts/install/linux/packages/apt.txt)
+          sudo apt-get install -y binutils "${pkgs[@]}"
+      - name: Verify bundled glibc vs host
+        run: |
+          source scripts/install/linux/glibc_compat.sh
+          cursor_usage_assert_glibc_compat "$PWD/dist/cursor-usage"
+      - name: Frozen tray smoke
+        run: |
+          source scripts/install/linux/glibc_compat.sh
+          cursor_usage_smoke_frozen_binary "$PWD/dist/cursor-usage/cursor-usage"
+
   release:
     name: Publish GitHub Release
-    needs: [build-windows, build-macos, build-linux]
+    needs: [build-windows, build-macos, build-linux, verify-linux-compat]
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:

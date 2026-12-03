@@ -36,6 +36,24 @@ gui_info() {
   echo "$text"
 }
 
+gui_error() {
+  local title="$1"
+  local text="$2"
+  if command -v zenity >/dev/null 2>&1; then
+    zenity --error --title="$title" --text="$text" --width=480
+    return 0
+  fi
+  if command -v kdialog >/dev/null 2>&1; then
+    kdialog --title "$title" --error "$text"
+    return 0
+  fi
+  if command -v yad >/dev/null 2>&1; then
+    yad --title "$title" --text "$text" --button=OK:0
+    return 0
+  fi
+  echo "$text" >&2
+}
+
 ensure_dialog_tool() {
   if command -v zenity >/dev/null 2>&1 || command -v kdialog >/dev/null 2>&1 || command -v yad >/dev/null 2>&1; then
     return 0
@@ -76,7 +94,36 @@ main() {
     fi
   fi
 
+  if ! cursor_usage_assert_glibc_compat "$PAYLOAD_DIR"; then
+    gui_error "Cursor Usage" "$(cursor_usage_glibc_failure_message)"
+    exit 1
+  fi
+
+  # Launch-check the payload before copying so a failed check does not leave an install behind.
+  local smoke_log=""
+  local smoke_ok=0
+  if cursor_usage_smoke_frozen_binary "${PAYLOAD_DIR}/cursor-usage"; then
+    smoke_ok=1
+  else
+    smoke_log="${CURSOR_USAGE_LAST_SMOKE_LOG}"
+    if ! cursor_usage_smoke_log_is_glibc "$smoke_log" \
+      && cursor_usage_smoke_log_is_missing_library "$smoke_log" \
+      && gui_question "System libraries" "The launch check could not load system libraries. Install the suggested packages and try the check again?"; then
+      cursor_usage_install_prerequisites || true
+      if cursor_usage_smoke_frozen_binary "${PAYLOAD_DIR}/cursor-usage"; then
+        smoke_ok=1
+      else
+        smoke_log="${CURSOR_USAGE_LAST_SMOKE_LOG}"
+      fi
+    fi
+  fi
+  if [[ "$smoke_ok" -ne 1 ]]; then
+    gui_error "Cursor Usage" "$(cursor_usage_smoke_failure_message "$smoke_log")"
+    exit 1
+  fi
+
   cursor_usage_install_app "$PAYLOAD_DIR"
+
   gui_info "Cursor Usage" "Installation complete. Start “Cursor Usage” from your applications menu or run: cursor-usage"
 
   if gui_question "Cursor Usage" "Launch Cursor Usage now?"; then

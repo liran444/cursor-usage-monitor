@@ -5,6 +5,8 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PACKAGES_DIR="$SCRIPT_DIR/packages"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
+# shellcheck source=glibc_compat.sh
+source "$SCRIPT_DIR/glibc_compat.sh"
 
 cursor_usage_resolve_version() {
   if [[ -n "${CURSOR_USAGE_VERSION:-}" ]]; then

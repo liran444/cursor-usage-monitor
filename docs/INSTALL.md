@@ -8,7 +8,11 @@ Installers are free; you do not need to install Python or Qt.
 |----|----------------|------------|
 | **Windows** | `CursorUsageSetup-{version}-x64.exe` | Double-click, follow the wizard. Confirm if prompted to install the Microsoft Visual C++ runtime. |
 | **macOS** | `CursorUsage-{version}-macos-{arch}.pkg` | Double-click, follow **Installer.app**. If macOS blocks the app, right-click the app in Applications → **Open** once. |
-| **Linux** | `CursorUsageSetup-{version}-linux-x86_64.run` | Mark as executable if needed, then double-click or run `./CursorUsageSetup-....run`. Confirm when asked to install system libraries. |
+| **Linux** | `CursorUsageSetup-{version}-linux-x86_64.run` | **x86_64 only.** Supported baseline: **glibc 2.35+** (e.g. Ubuntu 22.04 LTS and newer). Mark as executable if needed, then double-click or run `./CursorUsageSetup-....run`. The installer checks glibc compatibility and runs a short launch test on the payload before copying files or reporting success. Confirm when asked to install optional system libraries (tray/keyring). |
+
+Frozen Linux builds bundle Qt/glib libraries from the CI build host; they are **glibc-sensitive**. Installing distro packages such as `libglib2.0-0` does not fix a mismatch when bundled libraries need a newer glibc than your system provides.
+
+**If the installer blocks or the app fails to start:** install from source instead — see [DEVELOPMENT.md](DEVELOPMENT.md) (`pip install -e ".[dev]"`, then `cursor-usage tray`). That uses your system glibc and PySide6 wheels for your distro.
 
 Tagged pushes (`v*`) build installers in CI and publish them on GitHub Releases.
 You can also download artifacts from the **Release build** workflow run (see [DEVELOPMENT.md](DEVELOPMENT.md)).

@@ -28,7 +28,7 @@ Regenerate locally: `python scripts/capture_readme_screenshots.py`
 
 **Free installers** (no charge) for Windows, macOS, and Linux are on **[GitHub Releases](https://github.com/liran444/cursor-usage-monitor/releases)** — pick the file for your OS.
 
-> **Platform note:** macOS builds are provided but have **not yet been tested** by the maintainer. Windows and Linux are the primary tested platforms.
+> **Platform note:** macOS builds are provided but have **not yet been tested** by the maintainer. Windows and Linux are the primary tested platforms. **Linux (frozen installer):** x86_64, glibc 2.35+ (Ubuntu 22.04 LTS and newer).
 
 Details: **[docs/INSTALL.md](docs/INSTALL.md)** (`.exe`, `.pkg`, `.run`). No separate Python install.
 
