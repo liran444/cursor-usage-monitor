@@ -185,8 +185,8 @@ def test_reopening_applies_saved_default_display(qapp, tmp_path, monkeypatch) ->
     card.set_compact(True)
     collapsed_height = card.height()
     card.set_compact(False)
-    window.hide()
     save_app_settings(AppSettings(widget_default_display="compact"), settings_path)
+    window.hide()
     assert card.is_compact() is True
     window.show()
     qapp.processEvents()

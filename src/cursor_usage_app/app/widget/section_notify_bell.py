@@ -63,9 +63,13 @@ class SectionNotifyBell(QPushButton):
         super().enterEvent(event)
 
     def leaveEvent(self, event) -> None:  # noqa: N802
-        self._hint.hide()
+        hint = getattr(self, "_hint", None)
+        if hint is not None:
+            hint.hide()
         super().leaveEvent(event)
 
     def hideEvent(self, event) -> None:  # noqa: N802
-        self._hint.hide()
+        hint = getattr(self, "_hint", None)
+        if hint is not None:
+            hint.hide()
         super().hideEvent(event)

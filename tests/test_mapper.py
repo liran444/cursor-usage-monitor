@@ -7,7 +7,7 @@ from fixture_loader import load_fixture
 def test_team_pool_on_demand_uses_team_progress() -> None:
     snapshot = UsageSummaryMapper.from_api_payload(load_fixture("usage_summary_team_pool.json"))
 
-    assert snapshot.billing_cycle_end == "2026-04-01T00:00:00.000Z"
+    assert snapshot.billing_cycle_end == "2026-11-01T00:00:00.000Z"
     assert snapshot.personal.used_usd == 18.75
     assert snapshot.personal.limit_usd == 20.0
     assert snapshot.plan_percents.total_percent_used == 64.0

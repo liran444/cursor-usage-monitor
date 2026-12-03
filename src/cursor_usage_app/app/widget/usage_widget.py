@@ -228,8 +228,22 @@ class UsageWidget(QWidget):
         host = self.window()
         if (host is None) or (host is self):
             if self.needs_saved_display_snap():
-                self._lock_refresh_metrics_now()
-                self.apply_saved_default_display()
+                offscreen = not self.isVisible()
+                if offscreen:
+                    self.setAttribute(Qt.WidgetAttribute.WA_DontShowOnScreen, True)
+                try:
+                    super().show()
+                    self._lock_refresh_metrics_now()
+                    self.apply_saved_default_display()
+                    if offscreen:
+                        super().hide()
+                finally:
+                    if offscreen:
+                        self.setAttribute(Qt.WidgetAttribute.WA_DontShowOnScreen, False)
+                if offscreen:
+                    super().show()
+                    return
+                return
         super().show()
 
     def is_compact(self) -> bool:
