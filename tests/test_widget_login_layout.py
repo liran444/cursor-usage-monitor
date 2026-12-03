@@ -113,15 +113,19 @@ def test_tray_reopen_keeps_login_error_and_token_panel_height(qapp, fake_keyring
     widget._login_error.show()
     widget.show_token_editor()
     window.show()
+    qapp.processEvents()
     window.resize_for_content()
+    qapp.processEvents()
     tall_height = window.height()
 
     window.hide()
     short_height = widget._measure_browser_login_height()
 
     window.show()
+    qapp.processEvents()
+    # showEvent schedules _relayout_browser_login_after_show on a zero-delay timer.
     window.resize_for_content()
-    widget._relayout_browser_login_after_show()
+    qapp.processEvents()
 
     assert window.height() >= tall_height - 4
     assert widget._login_error.minimumHeight() > 40
